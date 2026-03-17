@@ -1,0 +1,446 @@
+/**
+ * Page RDV – formulaire en 3 étapes, calendrier pro
+ */
+
+/* ===== En-tête section ===== */
+.rdv-hero {
+  background: linear-gradient(135deg, #1a2332 0%, #243447 100%);
+  color: #fff;
+  padding: 3rem 0 2.5rem;
+}
+
+.rdv-hero h1 {
+  font-size: clamp(1.5rem, 3.5vw, 2rem);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.rdv-hero p {
+  opacity: 0.9;
+  font-size: 1rem;
+  margin: 0;
+}
+
+/* ===== Indicateur des 3 étapes ===== */
+.rdv-steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.rdv-step {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.rdv-step-num {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #e5e7eb;
+  color: #6b7280;
+  font-weight: 700;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.25s, color 0.25s;
+}
+
+.rdv-step.is-active .rdv-step-num {
+  background: #5BBB7B;
+  color: #fff;
+}
+
+.rdv-step.is-done .rdv-step-num {
+  background: #d1fae5;
+  color: #059669;
+}
+
+.rdv-step-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+.rdv-step.is-active .rdv-step-label {
+  color: #222;
+}
+
+.rdv-step-connector {
+  width: 40px;
+  height: 2px;
+  background: #e5e7eb;
+}
+
+.rdv-step.is-done + .rdv-step-connector,
+.rdv-step-connector.is-done {
+  background: #5BBB7B;
+}
+
+@media (max-width: 575px) {
+  .rdv-step-label { display: none; }
+  .rdv-step-connector { width: 20px; }
+}
+
+/* ===== Panneaux (étapes) ===== */
+.rdv-panel {
+  display: none;
+  animation: rdvFadeIn 0.35s ease;
+}
+
+.rdv-panel.is-active {
+  display: block;
+}
+
+@keyframes rdvFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.rdv-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  border: 1px solid #e5e7eb;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.rdv-card-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 1.25rem;
+}
+
+/* Étape 1 : Type de consultation (cartes cliquables) */
+.rdv-type-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+}
+
+.rdv-type-card {
+  display: block;
+  padding: 1.25rem 1rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.rdv-type-card:hover {
+  border-color: #5BBB7B;
+  background: #f0fdf4;
+}
+
+.rdv-type-card.is-selected {
+  border-color: #5BBB7B;
+  background: #ecfdf5;
+  box-shadow: 0 0 0 3px rgba(91, 187, 123, 0.2);
+}
+
+.rdv-type-card .icon {
+  font-size: 1.75rem;
+  color: #5BBB7B;
+  margin-bottom: 0.5rem;
+}
+
+.rdv-type-card .name {
+  font-weight: 600;
+  color: #222;
+  font-size: 0.9375rem;
+}
+
+.rdv-select-wrap {
+  margin-top: 1.5rem;
+}
+
+.rdv-select-wrap label {
+  display: block;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 0.5rem;
+  font-size: 0.9375rem;
+}
+
+.rdv-select-wrap select {
+  width: 100%;
+  max-width: 320px;
+  padding: 0.65rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  font-size: 1rem;
+}
+
+/* Étape 2 : Calendrier pro ===== */
+.rdv-calendar-wrap {
+  max-width: 380px;
+  margin: 0 auto 1.5rem;
+}
+
+/* Override jQuery UI Datepicker – style pro (inline + popup) */
+.rdv-calendar-wrap .ui-datepicker,
+#ui-datepicker-div.rdv-datepicker-pro,
+.rdv-datepicker-pro.ui-datepicker {
+  width: 100% !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 16px !important;
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  font-family: inherit !important;
+}
+
+.rdv-calendar-wrap .ui-datepicker-header {
+  background: #1a2332 !important;
+  color: #fff !important;
+  padding: 1rem !important;
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+.rdv-calendar-wrap .ui-datepicker-title {
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+}
+
+.rdv-calendar-wrap .ui-datepicker-prev,
+.rdv-calendar-wrap .ui-datepicker-next {
+  top: 50% !important;
+  transform: translateY(-50%);
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 10px !important;
+  background: rgba(255,255,255,0.15) !important;
+  border: none !important;
+  cursor: pointer;
+}
+
+.rdv-calendar-wrap .ui-datepicker-prev:hover,
+.rdv-calendar-wrap .ui-datepicker-next:hover {
+  background: rgba(255,255,255,0.25) !important;
+}
+
+.rdv-calendar-wrap .ui-datepicker-prev span,
+.rdv-calendar-wrap .ui-datepicker-next span {
+  border-color: #fff !important;
+  top: 50% !important;
+  left: 50% !important;
+  margin-top: -5px !important;
+  margin-left: -5px !important;
+}
+
+.rdv-calendar-wrap .ui-datepicker-calendar {
+  margin: 0 !important;
+  padding: 1rem !important;
+}
+
+.rdv-calendar-wrap .ui-datepicker th {
+  padding: 0.5rem !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+  color: #6b7280 !important;
+}
+
+.rdv-calendar-wrap .ui-datepicker td {
+  padding: 2px !important;
+}
+
+.rdv-calendar-wrap .ui-datepicker td a,
+.rdv-calendar-wrap .ui-datepicker td span {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 40px !important;
+  height: 40px !important;
+  margin: 0 auto;
+  border-radius: 10px !important;
+  font-size: 0.9375rem !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+  border: none !important;
+  background: transparent !important;
+  color: #374151 !important;
+}
+
+.rdv-calendar-wrap .ui-datepicker td a:hover {
+  background: #f0fdf4 !important;
+  color: #5BBB7B !important;
+}
+
+.rdv-calendar-wrap .ui-datepicker td .ui-state-active {
+  background: #5BBB7B !important;
+  color: #fff !important;
+}
+
+.rdv-calendar-wrap .ui-datepicker td .ui-state-disabled {
+  color: #d1d5db !important;
+}
+
+.rdv-calendar-wrap .ui-datepicker-current-day a {
+  box-shadow: 0 0 0 2px #5BBB7B;
+}
+
+.rdv-date-summary {
+  text-align: center;
+  font-size: 0.9375rem;
+  color: #374151;
+  margin-top: 1rem;
+}
+
+.rdv-date-summary strong {
+  color: #222;
+}
+
+/* Étape 3 : Créneaux + formulaire ===== */
+.rdv-slots-title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 0.75rem;
+}
+
+.rdv-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.rdv-slot {
+  display: inline-block;
+  padding: 0.6rem 1rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 10px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.rdv-slot:hover {
+  border-color: #5BBB7B;
+  color: #5BBB7B;
+}
+
+.rdv-slot.is-selected {
+  border-color: #5BBB7B;
+  background: #ecfdf5;
+  color: #059669;
+}
+
+.rdv-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 575px) {
+  .rdv-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rdv-form-grid .full-width {
+  grid-column: 1 / -1;
+}
+
+.rdv-form-grid label {
+  display: block;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 0.4rem;
+  font-size: 0.9375rem;
+}
+
+.rdv-form-grid input,
+.rdv-form-grid textarea {
+  width: 100%;
+  padding: 0.65rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  font-size: 1rem;
+}
+
+.rdv-form-grid textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.rdv-recap {
+  background: #f9fafb;
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.9375rem;
+}
+
+.rdv-recap p {
+  margin: 0.35rem 0;
+  color: #374151;
+}
+
+.rdv-recap strong {
+  color: #222;
+  display: inline-block;
+  min-width: 120px;
+}
+
+/* Boutons de navigation ===== */
+.rdv-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.rdv-btn {
+  padding: 0.75rem 1.5rem;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+}
+
+.rdv-btn-prev {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.rdv-btn-prev:hover {
+  background: #e5e7eb;
+}
+
+.rdv-btn-next,
+.rdv-btn-submit {
+  background: #5BBB7B;
+  color: #fff;
+}
+
+.rdv-btn-next:hover,
+.rdv-btn-submit:hover {
+  background: #4aa868;
+  color: #fff;
+}
+
+.rdv-btn-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.rdv-btn-prev[hidden],
+.rdv-btn-next[hidden] {
+  display: none !important;
+}

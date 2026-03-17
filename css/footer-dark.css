@@ -1,0 +1,31 @@
+/* Footer sombre – texte blanc forcé (charger ce fichier en dernier) */
+#site-footer,
+section.footer-style1 {
+  background-color: #1a1d21 !important;
+  color: #ffffff !important;
+}
+#site-footer *,
+#site-footer a,
+section.footer-style1 *,
+section.footer-style1 a {
+  color: #ffffff !important;
+}
+#site-footer a:hover,
+section.footer-style1 a:hover {
+  color: #e0e0e0 !important;
+}
+#site-footer .ud-btn.btn-thm,
+section.footer-style1 .ud-btn.btn-thm {
+  background-color: #5BBB7B !important;
+  border-color: #5BBB7B !important;
+  color: #ffffff !important;
+}
+#site-footer .bdrt1,
+section.footer-style1 .bdrt1 {
+  border-color: rgba(255, 255, 255, 0.25) !important;
+}
+#site-footer .footer-logo img,
+section.footer-style1 .footer-logo img {
+  height: 72px;
+  width: auto;
+}
